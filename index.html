@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Complaint & Grievance Portal</title>
+    <style>
+        /* Unit 3: Universal Box-Sizing & Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #222222;
+            background-color: #eef3f8;
+            padding-bottom: 40px;
+        }
+
+        /* Sticky Header & z-index */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #003366;
+            color: #ffffff;
+            border-bottom: 3px solid #ff9900;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo-box { display: flex; align-items: center; gap: 12px; }
+        .logo-text h1 { font-size: 22px; color: #ffffff; }
+        .logo-text .tagline { font-size: 12px; color: #ffcc80; }
+        .nav-links { list-style: none; display: flex; gap: 15px; }
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+        .nav-links a:hover { background-color: #ff9900; color: #002244; }
+
+        /* Main Layout & Cards */
+        .main-content { max-width: 900px; margin: 25px auto; padding: 0 15px; }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .intro-card { position: relative; border-left: 6px solid #003366; }
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 12px;
+            background-color: #e6f7ff;
+            color: #0050b3;
+            border: 1px solid #91d5ff;
+        }
+        h2 { color: #003366; margin-bottom: 12px; }
+        .steps-list { margin: 10px 0 0 20px; }
+        .steps-list li { margin-bottom: 6px; }
+
+        /* Unit 2: Form & Fieldsets */
+        fieldset {
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            background-color: #fafbfc;
+        }
+        legend { padding: 0 10px; color: #003366; font-weight: bold; font-size: 15px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+        .required { color: #cc0000; }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #b5b5b5;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #003366;
+            outline: none;
+            box-shadow: 0 0 4px rgba(0, 51, 102, 0.25);
+        }
+        .inline-group { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+        .inline-label { display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; }
+        .btn {
+            padding: 11px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary { background-color: #003366; color: #ffffff; }
+        .btn-primary:hover { background-color: #002244; }
+        .btn-secondary { background-color: #e0e0e0; color: #333333; margin-left: 10px; }
+
+        /* Table & Status Badges */
+        .table-container { overflow-x: auto; margin-top: 12px; }
+        .status-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+        .status-table th {
+            background-color: #f2f5f8;
+            color: #003366;
+            padding: 12px 10px;
+            border-bottom: 2px solid #003366;
+        }
+        .status-table td { padding: 12px 10px; border-bottom: 1px solid #e1e4e8; }
+        .status-table tr:hover { background-color: #f8fafc; }
+        .pill { padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; }
+        .high { background-color: #ffeef0; color: #b71c1c; }
+        .med { background-color: #fff8e1; color: #e65100; }
+        .low { background-color: #e8f5e9; color: #2e7d32; }
+        .prog { background-color: #e3f2fd; color: #0d47a1; }
+
+        /* Aside & Footer */
+        .aside-card { background-color: #fffdf9; border-left: 6px solid #ff9900; }
+        .contact-list dt { margin-top: 10px; font-weight: bold; color: #003366; font-size: 14px; }
+        .contact-list dd { margin-left: 15px; font-size: 14px; color: #555555; }
+        .site-footer { text-align: center; color: #666666; font-size: 13px; margin-top: 30px; padding: 20px; border-top: 1px solid #dcdcdc; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-box">
+                <svg width="45" height="45" viewBox="0 0 100 100" aria-label="Portal Emblem">
+                    <circle cx="50" cy="50" r="45" fill="#003366" />
+                    <rect x="25" y="35" width="50" height="35" rx="5" fill="#ffffff" />
+                    <circle cx="50" cy="52" r="8" fill="#ff9900" />
+                </svg>
+                <div class="logo-text">
+                    <h1>Campus Care</h1>
+                    <p class="tagline">Student Grievance &amp; Facility Portal</p>
+                </div>
+            </div>
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-links">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#file-complaint">File Complaint</a></li>
+                    <li><a href="#track-status">Track Status</a></li>
+                    <li><a href="#support-contacts">Helplines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section id="overview" class="card intro-card">
+            <span class="badge">Active Portal</span>
+            <h2>Welcome to Campus Grievance Portal</h2>
+            <p>Submit and track issues for <strong>Hostels</strong>, <strong>IT &amp; Wi-Fi</strong>, and <strong>Maintenance</strong> under institutional <abbr title="Service Level Agreement">SLA</abbr>.</p>
+            <ol class="steps-list">
+                <li>Fill out the grievance form below with exact location details.</li>
+                <li>Receive a <strong>Complaint Ticket ID</strong> for real-time tracking.</li>
+                <li>Track live resolution status on the board below.</li>
+            </ol>
+        </section>
+
+        <section id="file-complaint" class="card">
+            <h2>Lodge a Grievance</h2>
+            <form id="complaint-form" action="#" method="POST">
+                <fieldset>
+                    <legend>1. Student Information</legend>
+                    <div class="form-group">
+                        <label for="student-name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="student-name" name="student_name" placeholder="e.g., Alex Johnson" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-no">Registration ID <span class="required">*</span></label>
+                        <input type="text" id="reg-no" name="reg_no" placeholder="e.g., 12104589" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">University Email <span class="required">*</span></label>
+                        <input type="email" id="student-email" name="student_email" placeholder="name@university.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone">Contact Phone <span class="required">*</span></label>
+                        <input type="tel" id="contact-phone" name="contact_phone" placeholder="e.g., +91 98765 43210" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>2. Grievance Specifics</legend>
+                    <div class="form-group">
+                        <label for="category">Issue Category <span class="required">*</span></label>
+                        <select id="category" name="category" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="it-wifi">IT Services &amp; Campus Wi-Fi</option>
+                            <option value="hostel">Hostel Electricity &amp; Plumbing</option>
+                            <option value="mess">Mess &amp; Food Quality</option>
+                            <option value="classroom">Classroom Projector &amp; AC</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Exact Campus Location <span class="required">*</span></label>
+                        <input type="text" id="location" name="location" placeholder="e.g., Block 34, Room 302" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority Level <span class="required">*</span></label>
+                        <div class="inline-group">
+                            <label class="inline-label"><input type="radio" name="priority" value="low" required> Low</label>
+                            <label class="inline-label"><input type="radio" name="priority" value="medium"> Medium</label>
+                            <label class="inline-label"><input type="radio" name="priority" value="high"> High</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Issue Summary <span class="required">*</span></label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g., Router not connecting" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Detailed Description <span class="required">*</span></label>
+                        <textarea id="description" name="description" rows="4" placeholder="Explain the issue..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="proof-file">Upload Image Proof (Optional)</label>
+                        <input type="file" id="proof-file" name="proof_file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label class="inline-label"><input type="checkbox" required> I confirm the above information is accurate.</label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                <button type="reset" class="btn btn-secondary">Clear Form</button>
+                <p id="form-msg" style="margin-top: 12px; font-weight: bold; color: #1b5e20;"></p>
+            </form>
+        </section>
+
+        <section id="track-status" class="card">
+            <h2>Recent Grievance Status Board</h2>
+            <div class="table-container">
+                <table class="status-table">
+                    <thead>
+                        <tr><th>Ticket ID</th><th>Category</th><th>Location</th><th>Date Logged</th><th>Priority</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="status-tbody">
+                        <tr><td>#CMP-104</td><td>IT &amp; Wi-Fi</td><td>Block 3, Lab 4</td><td>28 Oct 2026</td><td><span class="pill high">High</span></td><td><span class="pill prog">In Progress</span></td></tr>
+                        <tr><td>#CMP-103</td><td>Hostel Maintenance</td><td>Block B, Room 214</td><td>27 Oct 2026</td><td><span class="pill med">Medium</span></td><td><span class="pill low">Resolved</span></td></tr>
+                        <tr><td>#CMP-102</td><td>Classroom Facility</td><td>Block 34, Audi 2</td><td>27 Oct 2026</td><td><span class="pill low">Low</span></td><td><span class="pill low">Resolved</span></td></tr>
+                        <tr><td>#CMP-101</td><td>Mess &amp; Catering</td><td>Central Dining Hall</td><td>26 Oct 2026</td><td><span class="pill med">Medium</span></td><td><span class="pill med">Pending</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside id="support-contacts" class="card aside-card">
+            <h2>Emergency &amp; Support Directory</h2>
+            <dl class="contact-list">
+                <dt>Campus IT Helpdesk</dt>
+                <dd>Phone: 1800-102-4455 | Email: <a href="mailto:ithelp@university.edu">ithelp@university.edu</a></dd>
+                <dt>Chief Warden / Hostel Office</dt>
+                <dd>Phone: +91 1824 501234 | Admin Block Room 102</dd>
+                <dt>Campus Security (24x7)</dt>
+                <dd>Phone: +91 1824 509999</dd>
+                <dt>Medical Infirmary</dt>
+                <dd>Phone: +91 1824 508888 | Ambulance Dispatch Available</dd>
+            </dl>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Campus Grievance Portal | Built for CSE326 / INT326: Front-End Web Development.</p>
+    </footer>
+
+    <script>
+        // Basic JavaScript for Campus Complaint Portal
+        let ticketCounter = 105;
+        const form = document.getElementById("complaint-form");
+        const tableBody = document.getElementById("status-tbody");
+        const messageBox = document.getElementById("form-msg");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // 1. Read user input values
+            const studentName = document.getElementById("student-name").value.trim();
+            const categorySelect = document.getElementById("category");
+            const categoryText = categorySelect.options[categorySelect.selectedIndex].text;
+            const location = document.getElementById("location").value.trim();
+            const priorityInput = document.querySelector('input[name="priority"]:checked');
+
+            if (!studentName || !categorySelect.value || !location || !priorityInput) {
+                messageBox.style.color = "#b71c1c";
+                messageBox.textContent = "Please fill in all required fields.";
+                return;
+            }
+
+            // 2. Generate Ticket ID and current date
+            const ticketId = "#CMP-" + ticketCounter++;
+            const today = new Date().toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+
+            // 3. Pick badge class for priority
+            let priorityClass = "low";
+            let priorityLabel = "Low";
+            if (priorityInput.value === "high") {
+                priorityClass = "high";
+                priorityLabel = "High";
+            } else if (priorityInput.value === "medium") {
+                priorityClass = "med";
+                priorityLabel = "Medium";
+            }
+
+            // 4. Add new complaint row to the Status Board table
+            const newRow = document.createElement("tr");
+            newRow.innerHTML =
+                "<td>" + ticketId + "</td>" +
+                "<td>" + categoryText + "</td>" +
+                "<td>" + location + "</td>" +
+                "<td>" + today + "</td>" +
+                '<td><span class="pill ' + priorityClass + '">' + priorityLabel + "</span></td>" +
+                '<td><span class="pill med">Pending</span></td>';
+            tableBody.prepend(newRow);
+
+            // 5. Show confirmation and reset form
+            messageBox.style.color = "#1b5e20";
+            messageBox.textContent = "Complaint submitted! Your Ticket ID is " + ticketId + ".";
+            form.reset();
+        });
+    </script>
+</body>
+</html>
